@@ -1,0 +1,49 @@
+import java.util.Scanner;
+
+class BinarySearch {
+    public static void main(String[] args) {
+        Scanner S = new Scanner(System.in);
+        
+        System.out.println("Enter the total number of elements: ");
+        int n = S.nextInt();
+        
+        int[] a = new int[n];
+        System.out.println("Enter the elements in sorted order: ");
+        for (int i = 0; i < n; i++) {
+            a[i] = S.nextInt();
+        }
+
+        System.out.println("Enter the key which you want to find: ");
+        int key = S.nextInt();
+
+        int low = 0;
+        int high = n - 1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            if (key == a[mid]) {
+                System.out.println("The value found at index " + mid);
+                break;
+            } else if (key < a[mid]) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+    }
+}
+
+
+Output:
+Enter the total number of elements: 
+4
+Enter the elements in sorted order: 
+3
+7
+9
+10
+Enter the key which you want to find: 
+10
+The value found at index 3
+
